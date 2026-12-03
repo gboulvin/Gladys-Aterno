@@ -88,6 +88,34 @@ répond à nouveau.
 - **Rechercher de nouveaux radiateurs** — relit la liste des radiateurs,
   après en avoir associé ou renommé un dans l'application Eco Aterno.
 
+## Ancienne box MyAterno
+
+L'intégration prend aussi en charge l'**ancienne box MyAterno** (celle de
+l'application My Aterno, vers 2015-2019), sur votre réseau local uniquement :
+
+1. Dans l'onglet **Configuration**, choisissez **MyAterno** comme **Modèle de
+   la box**.
+2. Saisissez l'**adresse MAC** et le **mot de passe** de la box, comme pour la
+   box Eco Aterno.
+3. Saisissez son **adresse IP locale** : elle est obligatoire pour cette box,
+   qui n'est pas recherchée automatiquement et n'a pas de connexion cloud.
+
+L'intégration trouve alors les zones de chauffage connues de la box, nommées
+d'après les pièces créées dans l'application My Aterno (par exemple « salon -
+Zone 4.0 »). Pour chaque zone : température demandée, température ambiante,
+marche/arrêt et hors-gel (le mode « absence » de la box, qui maintient la
+pièce vers 7 °C).
+
+Bon à savoir sur cette box :
+
+- elle ne signale pas ses changements d'elle-même : un réglage fait sur un
+  thermostat ou dans l'application My Aterno apparaît au rafraîchissement
+  suivant (voir **Intervalle de rafraîchissement**) ;
+- modifier la température demandée remet aussi la zone en mode normal, comme
+  le fait l'application My Aterno ;
+- le pilotage à distance passe par Gladys (Gladys Plus ou votre propre accès
+  distant), pas par les serveurs du fabricant.
+
 ## Scènes
 
 L'intégration ajoute ses propres cartes à l'éditeur de scènes, dans la
@@ -157,12 +185,11 @@ contiennent jamais votre mot de passe.
 
 ## Bon à savoir
 
-- C'est une intégration communautaire, construite à partir du protocole de
-  la box (une passerelle Delta Dore Tydom sous la marque Aterno). Elle a été
-  développée face à une box simulée : vos retours sur du matériel réel sont
-  les bienvenus sur le dépôt.
-- Elle a été écrite pour la box Eco Aterno. L'ancienne box My Aterno n'a pas
-  été testée.
+- C'est une intégration communautaire, construite à partir du protocole des
+  box (des passerelles Delta Dore Tydom sous la marque Aterno). Des
+  utilisateurs l'ont vue fonctionner avec une box Eco Aterno par le cloud,
+  et avec une box MyAterno sur le réseau local ; vos retours sont les
+  bienvenus sur le dépôt.
 - Les programmations de chauffage (« moments ») restent dans l'application
   Eco Aterno ; construisez les vôtres avec les scènes Gladys si vous
   préférez.

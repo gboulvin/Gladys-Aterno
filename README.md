@@ -19,6 +19,9 @@ network or through the cloud.
   box on the network (mDNS), the integration checks it is the right one with
   the MAC address and the password, and finds it again when its address
   changes.
+- **Older MyAterno box** too (the box of the My Aterno app), on the local
+  network: its own binary protocol on port 54321, zones and rooms read from
+  the box, target temperature, room temperature, on/off and frost protection.
 - **Live updates**: the box pushes every change (app, thermostat) as it
   happens; a periodic full read is the safety net.
 - **Scene triggers**: radiator mode changed, radiator fault, box connection
@@ -53,6 +56,12 @@ the same protocol as the app:
   `PUT /devices/<id>/endpoints/<id>/data`, and `PUT /devices/data` pushed by
   the box on every change.
 
+The older **MyAterno** box speaks another protocol: binary X3D frames in a
+TLS socket on port 54321, authenticated with the password of the box, plus
+its site description `http://<box>/f/TYDOM.dat`. Nothing about it was
+published; the integration implements it from what the My Aterno Android app
+does (studied for interoperability, no code copied), validated on a real box.
+
 The protocol is not documented by the manufacturer. It is known from the
 open-source projects that implement it for Delta Dore hardware —
 [tydom2mqtt](https://github.com/fmartinou/tydom2mqtt),
@@ -71,6 +80,9 @@ src/widgets.js                    dashboard widgets
 src/i18n.js                       runtime texts in en / fr / de / es
 src/config.js                     defaults + normalization of the configuration
 src/discovery.js                  finds the box on the local network (mDNS, through Gladys)
+src/myaterno/client.js            client of the older MyAterno box, same interface as the Tydom client
+src/myaterno/protocol.js          MyAterno binary frames (X3D registers, port 54321)
+src/myaterno/site.js              TYDOM.dat of the MyAterno box: heating zones and rooms
 src/tydom/client.js               WebSocket client of the box (local + cloud)
 src/tydom/protocol.js             HTTP-over-WebSocket framing
 src/tydom/digest.js               HTTP Digest authentication
@@ -85,10 +97,17 @@ Version 0.x. The integration is covered by tests end to end — the real
 WebSocket client against a local server speaking the protocol, the whole
 integration against the fake Gladys of the SDK and a simulated box.
 
-**Reported working on real hardware** (version 0.1.0, one user): the
-connection to an Eco Aterno box **through the cloud**, the discovery of its
-two radiators, and a command sent from the dashboard widget ("all frost
-protection").
+**Reported working on real hardware:**
+
+- Eco Aterno box (version 0.1.0, one user): the connection **through the
+  cloud**, the discovery of its two radiators, and a command sent from the
+  dashboard widget ("all frost protection").
+- MyAterno box (`ATERNOv01.09.01`, one user, with standalone test scripts
+  built from the same protocol code, before it was added to the
+  integration): the local authentication, the discovery of its 4 heating
+  zones and their rooms, the reading of setpoints, modes and room
+  temperatures, and the writing of a setpoint and of the absence mode. The
+  integration itself has not yet run on that box.
 
 Still open, because nobody reported on it yet:
 
@@ -99,7 +118,10 @@ Still open, because nobody reported on it yet:
   `_http._tcp` / `_https._tcp`, `TYDOM-…`), not from a box seen answering;
 - the exact set of values an Aterno receiver reports (the integration only
   exposes what the box declares, and only writes what it declares writable);
-- the older My Aterno box.
+- on the MyAterno box: the integration as a whole (the protocol was
+  validated with test scripts), zones other than "setpoint in degrees"
+  (fil-pilote orders, on/off) which are left out, and the remote access of
+  that box, which is not supported.
 
 If you run it on real hardware, please open an issue with the integration
 logs at `LOG_LEVEL=debug` (they never contain the password) — working or not.

@@ -10,6 +10,18 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+### Added
+
+- Support for the older **MyAterno box** (the box of the My Aterno app), on
+  the local network: choose "MyAterno" as **Model of the box** and enter its
+  local IP address. The heating zones of the box appear in Gladys, named
+  after the rooms of the My Aterno app, with target temperature, room
+  temperature, on/off and frost protection (the absence mode of the box).
+  Scenes and dashboard widgets work with it too. Changes made on a
+  thermostat show up at the next refresh: this box does not report them by
+  itself. The protocol was validated on a real box with test scripts; the
+  integration itself still awaits a first report on that hardware.
+
 ## [0.2.0] - 2026-11-11
 
 ### Added

@@ -19,7 +19,7 @@
 // -----------------------------------------------------------------------------
 
 import { EventEmitter } from 'node:events';
-import { isConfigured } from './config.js';
+import { isConfigured, isMyAterno } from './config.js';
 import { TRANSPORT, TydomAuthError } from './tydom/client.js';
 import {
   applyData,
@@ -39,6 +39,8 @@ export const REASON = {
   UNREACHABLE: 'unreachable',
   LOCAL_FAILED: 'local_failed',
   CLOUD_FAILED: 'cloud_failed',
+  // The MyAterno box is only reachable on the local network: its address is needed.
+  HOST_REQUIRED: 'host_required',
 };
 
 // A command that cannot be carried out, with a reason the user can read.
@@ -114,6 +116,10 @@ export class AternoBridge extends EventEmitter {
       this.setStatus({ transport: UNREACHABLE, degraded: false, reason: REASON.NOT_CONFIGURED });
       return;
     }
+    if (isMyAterno(config) && !config.host) {
+      this.setStatus({ transport: UNREACHABLE, degraded: false, reason: REASON.HOST_REQUIRED });
+      return;
+    }
     await this.connect();
   }
 
@@ -157,7 +163,8 @@ export class AternoBridge extends EventEmitter {
         yield { transport: TRANSPORT.LOCAL, host, discovered: host !== this.config.host };
       }
     }
-    if (!this.discover) {
+    // The MyAterno box is not searched for: it does not announce itself by mDNS.
+    if (!this.discover || isMyAterno(this.config)) {
       return;
     }
     const found = await Promise.resolve()
@@ -173,6 +180,11 @@ export class AternoBridge extends EventEmitter {
 
   // Every channel to try, preferred first.
   async *channels() {
+    if (isMyAterno(this.config)) {
+      // Local only: the box has no cloud relay the integration can use.
+      yield* this.localChannels();
+      return;
+    }
     if (this.config.GLADYS_PREFER_LOCAL) {
       yield* this.localChannels();
       yield this.cloudChannel();
@@ -184,7 +196,7 @@ export class AternoBridge extends EventEmitter {
 
   // The channels of the preferred transport only (to move back to it).
   preferredChannels() {
-    if (this.config.GLADYS_PREFER_LOCAL) {
+    if (this.config.GLADYS_PREFER_LOCAL || isMyAterno(this.config)) {
       return this.localChannels();
     }
     return (async function* (channel) {
@@ -226,7 +238,10 @@ export class AternoBridge extends EventEmitter {
   async connectRound() {
     clearTimeout(this.timers.retry);
     const generation = this.generation;
-    const preferred = this.config.GLADYS_PREFER_LOCAL ? TRANSPORT.LOCAL : TRANSPORT.CLOUD;
+    const preferred =
+      this.config.GLADYS_PREFER_LOCAL || isMyAterno(this.config)
+        ? TRANSPORT.LOCAL
+        : TRANSPORT.CLOUD;
     // The fallback is "degraded" only when the preferred transport was
     // actually tried: without any local address known or found, the cloud is
     // the nominal channel, not a fallback.
@@ -298,6 +313,7 @@ export class AternoBridge extends EventEmitter {
   async open(channel) {
     const client = this.createClient({
       ...channel,
+      model: this.config.box_model,
       mac: this.config.mac,
       password: this.config.password,
       logger: this.logger,

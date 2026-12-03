@@ -36,6 +36,44 @@
       }
     },
     {
+      "key": "box_model",
+      "type": "select",
+      "label": {
+        "en": "Model of the box",
+        "fr": "Modèle de la box",
+        "de": "Modell der Box",
+        "es": "Modelo de la box"
+      },
+      "description": {
+        "en": "Eco Aterno: the box of the Eco Aterno app. MyAterno: the older box of the My Aterno app (local network only, its IP address is required).",
+        "fr": "Eco Aterno : la box de l'application Eco Aterno. MyAterno : l'ancienne box de l'application My Aterno (réseau local uniquement, son adresse IP est obligatoire).",
+        "de": "Eco Aterno: die Box der Eco-Aterno-App. MyAterno: die ältere Box der My-Aterno-App (nur lokales Netz, ihre IP-Adresse ist erforderlich).",
+        "es": "Eco Aterno: la box de la aplicación Eco Aterno. MyAterno: la antigua box de la aplicación My Aterno (solo red local, su dirección IP es obligatoria)."
+      },
+      "required": false,
+      "default": "eco_aterno",
+      "options": [
+        {
+          "value": "eco_aterno",
+          "label": {
+            "en": "Eco Aterno",
+            "fr": "Eco Aterno",
+            "de": "Eco Aterno",
+            "es": "Eco Aterno"
+          }
+        },
+        {
+          "value": "myaterno",
+          "label": {
+            "en": "MyAterno (older box)",
+            "fr": "MyAterno (ancienne box)",
+            "de": "MyAterno (ältere Box)",
+            "es": "MyAterno (box antigua)"
+          }
+        }
+      ]
+    },
+    {
       "key": "mac",
       "type": "string",
       "label": {

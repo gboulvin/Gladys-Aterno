@@ -83,6 +83,31 @@ answers again.
 - **Look for new radiators** — reads the list of radiators again, after you
   paired or renamed one in the Eco Aterno app.
 
+## Older MyAterno box
+
+The integration also supports the **older MyAterno box** (the one of the
+My Aterno app, around 2015-2019), on your local network only:
+
+1. In the **Configuration** tab, set **Model of the box** to **MyAterno**.
+2. Enter the **MAC address** and the **password** of the box, as for the Eco
+   Aterno box.
+3. Enter its **local IP address**: it is mandatory for this box, which is not
+   searched for automatically and has no cloud connection.
+
+The integration then finds the heating zones the box knows, named after the
+rooms you made in the My Aterno app (for example "salon - Zone 4.0"). For
+each zone: target temperature, room temperature, on/off and frost protection
+(the "absence" mode of the box, which keeps the room at about 7 °C).
+
+Good to know about this box:
+
+- it does not report changes by itself: a change made on a thermostat or in
+  the My Aterno app shows up at the next refresh (see **Refresh interval**);
+- changing the target temperature also puts the zone back in normal mode, as
+  the My Aterno app does;
+- remote control goes through Gladys (Gladys Plus or your own remote
+  access), not through the manufacturer's servers.
+
 ## Scenes
 
 The integration adds its own cards to the scene editor, under the
@@ -148,11 +173,9 @@ contain your password.
 
 ## Good to know
 
-- This is a community integration, built from the protocol of the box (a
-  Delta Dore Tydom gateway under the Aterno brand). It was developed against
-  a simulated box: your feedback on real hardware is welcome on the
-  repository.
-- It was written for the Eco Aterno box. The older My Aterno box has not
-  been tested.
+- This is a community integration, built from the protocol of the boxes
+  (Delta Dore Tydom gateways under the Aterno brand). Users reported it
+  working with an Eco Aterno box through the cloud, and with a MyAterno box
+  on the local network; your feedback is welcome on the repository.
 - The heating schedules ("moments") stay in the Eco Aterno app; build yours
   with Gladys scenes if you prefer.

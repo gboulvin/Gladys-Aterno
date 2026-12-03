@@ -9,7 +9,13 @@
 
 import { createLogger, logger as defaultLogger } from '@gladysassistant/integration-sdk';
 import { AternoBridge, REASON, UNREACHABLE } from './bridge.js';
-import { DEFAULT_CONFIG, isConfigured, normalizeConfig, sameConnection } from './config.js';
+import {
+  BOX_MODEL,
+  DEFAULT_CONFIG,
+  isConfigured,
+  normalizeConfig,
+  sameConnection,
+} from './config.js';
 import { createDiscovery } from './discovery.js';
 import {
   FEATURE,
@@ -23,6 +29,7 @@ import { t } from './i18n.js';
 import { radiatorState } from './radiators.js';
 import { SCENE_ACTIONS, fireConnectionTrigger, fireRadiatorTriggers } from './scenes.js';
 import { TydomClient } from './tydom/client.js';
+import { MyAternoClient } from './myaterno/client.js';
 import { WIDGETS, refreshWidgets } from './widgets.js';
 
 // An unchanged value is sent again this often, so it stays recently dated.
@@ -36,7 +43,8 @@ export const ACTION = { TEST_CONNECTION: 'test_connection', REFRESH_DEVICES: 're
 export function createApp(
   gladys,
   {
-    createClient = (options) => new TydomClient(options),
+    createClient = (options) =>
+      options.model === BOX_MODEL.MYATERNO ? new MyAternoClient(options) : new TydomClient(options),
     logger = defaultLogger,
     discoveryInterval,
     ...timing

@@ -32,7 +32,7 @@ export class TydomAuthError extends Error {
 // TLS stack predates the current defaults: certificate checks are relaxed for
 // the LOCAL channel only (see SECURITY.md). The cloud relay is verified like
 // any other HTTPS host.
-const LOCAL_TLS_OPTIONS = {
+export const LOCAL_TLS_OPTIONS = {
   rejectUnauthorized: false,
   minVersion: 'TLSv1',
   ciphers: 'DEFAULT:@SECLEVEL=0',

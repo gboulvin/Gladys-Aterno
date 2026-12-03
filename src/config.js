@@ -9,9 +9,15 @@
 
 export const LANGUAGES = ['en', 'fr', 'de', 'es'];
 
+// Which box generation the integration talks to.
+//   eco_aterno: the Eco Aterno box (Tydom protocol over WebSocket, local or cloud);
+//   myaterno:   the older MyAterno box (binary X3D protocol, port 54321, local only).
+export const BOX_MODEL = { ECO_ATERNO: 'eco_aterno', MYATERNO: 'myaterno' };
+
 // Defaults: they MUST stay consistent with the `default` values declared in
 // the `config_schema` of the manifest (test/manifest.test.js checks it).
 export const DEFAULT_CONFIG = {
+  box_model: BOX_MODEL.ECO_ATERNO,
   mac: '',
   password: '',
   // IP address or hostname of the box on the local network; empty = cloud only.
@@ -57,6 +63,9 @@ export function normalizeHost(value) {
 export function normalizeConfig(raw = {}) {
   const pollFrequency = Number(raw.poll_frequency ?? DEFAULT_CONFIG.poll_frequency);
   return {
+    box_model: Object.values(BOX_MODEL).includes(raw.box_model)
+      ? raw.box_model
+      : DEFAULT_CONFIG.box_model,
     mac: normalizeMac(raw.mac),
     password: typeof raw.password === 'string' ? raw.password : '',
     host: normalizeHost(raw.host),
@@ -77,7 +86,10 @@ export function isConfigured(config) {
 
 /** Do two configs lead to the same connection? (anything else is cosmetic) */
 export function sameConnection(a, b) {
-  return ['mac', 'password', 'host', 'mediation_host', 'GLADYS_PREFER_LOCAL'].every(
+  return ['box_model', 'mac', 'password', 'host', 'mediation_host', 'GLADYS_PREFER_LOCAL'].every(
     (key) => a[key] === b[key],
   );
 }
+
+/** The older MyAterno box: local network only, no cloud, no mDNS search. */
+export const isMyAterno = (config) => config.box_model === BOX_MODEL.MYATERNO;

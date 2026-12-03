@@ -86,6 +86,34 @@ responde de nuevo.
 - **Buscar nuevos radiadores**: vuelve a leer la lista de radiadores, tras
   asociar o renombrar uno en la aplicación Eco Aterno.
 
+## Antigua box MyAterno
+
+La integración también admite la **antigua box MyAterno** (la de la
+aplicación My Aterno, hacia 2015-2019), solo en su red local:
+
+1. En la pestaña **Configuración**, elija **MyAterno** como **Modelo de la
+   box**.
+2. Introduzca la **dirección MAC** y la **contraseña** de la box, como para la
+   box Eco Aterno.
+3. Introduzca su **dirección IP local**: es obligatoria para esta box, que no
+   se busca automáticamente y no tiene conexión en la nube.
+
+La integración encuentra entonces las zonas de calefacción que conoce la box,
+con el nombre de las habitaciones creadas en la aplicación My Aterno (por
+ejemplo «salon - Zone 4.0»). Para cada zona: temperatura deseada,
+temperatura ambiente, encendido/apagado y antihielo (el modo «ausencia» de
+la box, que mantiene la habitación a unos 7 °C).
+
+Conviene saber sobre esta box:
+
+- no comunica sus cambios por sí sola: un ajuste hecho en un termostato o en
+  la aplicación My Aterno aparece en la siguiente actualización (véase
+  **Intervalo de actualización**);
+- cambiar la temperatura deseada también devuelve la zona al modo normal,
+  como hace la aplicación My Aterno;
+- el control a distancia pasa por Gladys (Gladys Plus o su propio acceso
+  remoto), no por los servidores del fabricante.
+
 ## Escenas
 
 La integración añade sus propias tarjetas al editor de escenas, en la
@@ -155,11 +183,10 @@ contienen su contraseña.
 
 ## Conviene saber
 
-- Es una integración comunitaria, construida a partir del protocolo de la
-  box (una pasarela Delta Dore Tydom bajo la marca Aterno). Se ha
-  desarrollado frente a una box simulada: sus comentarios con material real
-  son bienvenidos en el repositorio.
-- Se ha escrito para la box Eco Aterno. La antigua box My Aterno no se ha
-  probado.
+- Es una integración comunitaria, construida a partir del protocolo de las
+  box (pasarelas Delta Dore Tydom bajo la marca Aterno). Algunos usuarios la
+  han visto funcionar con una box Eco Aterno a través de la nube, y con una
+  box MyAterno en la red local; sus comentarios son bienvenidos en el
+  repositorio.
 - Las programaciones de calefacción («momentos») permanecen en la aplicación
   Eco Aterno; cree las suyas con escenas de Gladys si lo prefiere.

@@ -42,6 +42,15 @@ Gladys before reporting a problem.
   its place and send false values. They would not receive the password
   itself, but the Digest answer computed from it, which allows an offline
   guessing attempt: choose a password that is not short or common.
+- **The MyAterno box.** The older box authenticates differently: the
+  password travels **itself** inside the TLS connection (port 54321), whose
+  certificate is not verified, as the My Aterno app does. Someone able to
+  impersonate the box at its address on your home network could therefore
+  read the password. The integration only connects to the address entered
+  in the configuration (no search for this box). The box also serves its
+  site description (`/f/TYDOM.dat`: zones, rooms, its MAC address) over
+  plain HTTP without authentication; the integration reads it, and never
+  logs it.
 - **The local search.** When no local address answers, the integration asks
   Gladys to look for the box by mDNS (declared in the manifest
   `network_discovery`, shown on the install screen). Any device of your home

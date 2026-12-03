@@ -44,6 +44,9 @@ src/widgets.js                    dashboard widgets
 src/i18n.js                       runtime texts, en / fr / de / es
 src/config.js                     DEFAULT_CONFIG (mirrors the manifest defaults) + normalization
 src/discovery.js                  finds the box on the LAN: mDNS scan through Gladys (scanNetwork)
+src/myaterno/client.js            older MyAterno box: emulates the Tydom client interface over X3D
+src/myaterno/protocol.js          MyAterno binary frames: checksum, login, registers (pure)
+src/myaterno/site.js              TYDOM.dat parsing (zones, rooms) and download
 src/tydom/client.js               WebSocket client of the box, local + cloud
 src/tydom/protocol.js             HTTP-over-WebSocket framing (build / parse)
 src/tydom/digest.js               HTTP Digest authentication
@@ -80,6 +83,18 @@ knows nothing about Gladys, `radiators.js` does no I/O.
   password. Scans are spaced (one per minute at most): a box that is down must
   not make every retry scan the network. An address that answers is never
   replaced by a scan.
+- **Two box generations.** `box_model` selects the client: `eco_aterno`
+  (Tydom over WebSocket, local or cloud) or `myaterno` (binary X3D frames,
+  port 54321, local only, host required, no mDNS search). `MyAternoClient`
+  answers the same `get/put/post` requests as `TydomClient`, so the bridge
+  and everything above it stay generation-agnostic: add MyAterno support by
+  translating requests in `src/myaterno/client.js`, never by branching in
+  `radiators.js`, `devices.js`, scenes or widgets. The MyAterno protocol was
+  learnt from the My Aterno app for interoperability: never commit
+  decompiled code, only our own implementation, and keep the test vectors
+  free of a user's installation identifiers. Its reads and writes were
+  validated on a real box with test scripts; the integration itself had not
+  run on one when it was added — keep README "Status" accurate.
 - **External ids are forever.** They are built in `devices.js` from the MAC
   address of the box and the device/endpoint ids
   (`gladys.externalIds('radiator', '<mac>-<deviceId>-<endpointId>')`), never

@@ -87,6 +87,34 @@ wieder antwortet, kehrt sie von selbst zurück.
 - **Nach neuen Heizkörpern suchen** – liest die Heizkörperliste neu ein,
   nachdem Sie einen in der Eco-Aterno-App gekoppelt oder umbenannt haben.
 
+## Ältere MyAterno-Box
+
+Die Integration unterstützt auch die **ältere MyAterno-Box** (die der
+My-Aterno-App, etwa 2015–2019), nur im lokalen Netz:
+
+1. Wählen Sie im Tab **Konfiguration** als **Modell der Box** die Option
+   **MyAterno**.
+2. Geben Sie wie bei der Eco-Aterno-Box die **MAC-Adresse** und das
+   **Passwort** der Box ein.
+3. Geben Sie ihre **lokale IP-Adresse** ein: Sie ist für diese Box
+   erforderlich, da sie nicht automatisch gesucht wird und keine
+   Cloud-Verbindung hat.
+
+Die Integration findet dann die Heizzonen, die die Box kennt, benannt nach
+den Räumen aus der My-Aterno-App (zum Beispiel „salon - Zone 4.0“). Für jede
+Zone: Solltemperatur, Raumtemperatur, Ein/Aus und Frostschutz (der Modus
+„Abwesenheit“ der Box, der den Raum bei etwa 7 °C hält).
+
+Gut zu wissen über diese Box:
+
+- Sie meldet Änderungen nicht von selbst: Eine Änderung am Thermostat oder in
+  der My-Aterno-App erscheint bei der nächsten Aktualisierung (siehe
+  **Aktualisierungsintervall**);
+- das Ändern der Solltemperatur setzt die Zone auch wieder in den
+  Normalbetrieb, wie es die My-Aterno-App tut;
+- die Fernsteuerung läuft über Gladys (Gladys Plus oder Ihren eigenen
+  Fernzugriff), nicht über die Server des Herstellers.
+
 ## Szenen
 
 Die Integration fügt dem Szenen-Editor eigene Karten hinzu, in der Kategorie
@@ -157,10 +185,9 @@ enthalten nie Ihr Passwort.
 ## Gut zu wissen
 
 - Dies ist eine Community-Integration, entwickelt anhand des Protokolls der
-  Box (ein Delta-Dore-Tydom-Gateway unter der Marke Aterno). Sie wurde gegen
-  eine simulierte Box entwickelt: Ihre Rückmeldungen mit echter Hardware sind
-  im Repository willkommen.
-- Sie wurde für die Eco-Aterno-Box geschrieben. Die ältere My-Aterno-Box
-  wurde nicht getestet.
+  Boxen (Delta-Dore-Tydom-Gateways unter der Marke Aterno). Nutzer haben sie
+  mit einer Eco-Aterno-Box über die Cloud und mit einer MyAterno-Box im
+  lokalen Netz erfolgreich eingesetzt; Ihre Rückmeldungen sind im Repository
+  willkommen.
 - Die Heizprogramme („Momente“) bleiben in der Eco-Aterno-App; bauen Sie
   Ihre eigenen mit Gladys-Szenen, wenn Sie möchten.

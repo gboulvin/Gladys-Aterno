@@ -112,6 +112,12 @@ const MESSAGES = {
     de: 'Die Eco-Aterno-Box ist nicht erreichbar. Weitere Versuche folgen automatisch.',
     es: 'No se puede acceder a la box Eco Aterno. Se reintentará automáticamente.',
   },
+  'status.host_required': {
+    en: 'The MyAterno box is only reachable on the local network: enter its local IP address.',
+    fr: "La box MyAterno n'est joignable que sur le réseau local : saisissez son adresse IP locale.",
+    de: 'Die MyAterno-Box ist nur im lokalen Netz erreichbar: Geben Sie ihre lokale IP-Adresse ein.',
+    es: 'La box MyAterno solo es accesible en la red local: introduzca su dirección IP local.',
+  },
   'status.local_failed': {
     en: 'The box does not answer on the local network: connected through the cloud instead.',
     fr: 'La box ne répond pas sur le réseau local : connexion par le cloud à la place.',
