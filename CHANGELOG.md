@@ -19,8 +19,8 @@ the notes of the version's GitHub Release.
   temperature, on/off and frost protection (the absence mode of the box).
   Scenes and dashboard widgets work with it too. Changes made on a
   thermostat show up at the next refresh: this box does not report them by
-  itself. The protocol was validated on a real box with test scripts; the
-  integration itself still awaits a first report on that hardware.
+  itself. Reported working on a real MyAterno box by a user, first with test
+  scripts, then with a preview build of the integration.
 
 ## [0.2.0] - 2026-11-11
 

@@ -71,7 +71,9 @@ knows nothing about Gladys, `radiators.js` does no I/O.
 - **Partly verified on hardware.** The protocol comes from the open-source
   Tydom implementations listed in the README, not from a vendor document. A
   user reported the cloud connection, the radiator list and a widget command
-  working; the local connection and the mDNS search are not confirmed yet.
+  working with an Eco Aterno box; the local connection and the mDNS search
+  are not confirmed yet on that box. Another user reported the MyAterno box
+  working end to end (local, port 54321).
   When changing a command or a value name, check it against them, keep the
   README "Status" section honest, and never present a behaviour as confirmed
   on a physical box unless someone reported it.
@@ -92,9 +94,11 @@ knows nothing about Gladys, `radiators.js` does no I/O.
   `radiators.js`, `devices.js`, scenes or widgets. The MyAterno protocol was
   learnt from the My Aterno app for interoperability: never commit
   decompiled code, only our own implementation, and keep the test vectors
-  free of a user's installation identifiers. Its reads and writes were
-  validated on a real box with test scripts; the integration itself had not
-  run on one when it was added — keep README "Status" accurate.
+  free of a user's installation identifiers. Validated on one real box
+  (`ATERNOv01.09.01`, 4 heating zones on network 4), with test scripts and
+  then with the integration itself; zone types other than "setpoint in
+  degrees" are left out because nobody could test them — keep README
+  "Status" accurate.
 - **External ids are forever.** They are built in `devices.js` from the MAC
   address of the box and the device/endpoint ids
   (`gladys.externalIds('radiator', '<mac>-<deviceId>-<endpointId>')`), never
