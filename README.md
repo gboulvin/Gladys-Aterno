@@ -102,12 +102,12 @@ integration against the fake Gladys of the SDK and a simulated box.
 - Eco Aterno box (version 0.1.0, one user): the connection **through the
   cloud**, the discovery of its two radiators, and a command sent from the
   dashboard widget ("all frost protection").
-- MyAterno box (`ATERNOv01.09.01`, one user, with standalone test scripts
-  built from the same protocol code, before it was added to the
-  integration): the local authentication, the discovery of its 4 heating
-  zones and their rooms, the reading of setpoints, modes and room
-  temperatures, and the writing of a setpoint and of the absence mode. The
-  integration itself has not yet run on that box.
+- MyAterno box (`ATERNOv01.09.01`, one user): first with standalone test
+  scripts built from the same protocol code (local authentication,
+  discovery of its 4 heating zones and their rooms, reading of setpoints,
+  modes and room temperatures, writing of a setpoint and of the absence
+  mode), then with the integration itself, installed in developer mode from
+  a preview build: reported working.
 
 Still open, because nobody reported on it yet:
 
@@ -118,10 +118,9 @@ Still open, because nobody reported on it yet:
   `_http._tcp` / `_https._tcp`, `TYDOM-…`), not from a box seen answering;
 - the exact set of values an Aterno receiver reports (the integration only
   exposes what the box declares, and only writes what it declares writable);
-- on the MyAterno box: the integration as a whole (the protocol was
-  validated with test scripts), zones other than "setpoint in degrees"
-  (fil-pilote orders, on/off) which are left out, and the remote access of
-  that box, which is not supported.
+- on the MyAterno box: zones other than "setpoint in degrees" (fil-pilote
+  orders, on/off), which are left out, and the remote access of that box,
+  which is not supported.
 
 If you run it on real hardware, please open an issue with the integration
 logs at `LOG_LEVEL=debug` (they never contain the password) — working or not.
